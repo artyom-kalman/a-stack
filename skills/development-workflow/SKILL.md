@@ -12,7 +12,15 @@ reference starts investigation.
 
 - For implementation, open or update the PR before handing back. Include its
   URL and verification status.
-- If verification evidence is pending, publish a draft and state what remains.
+- Hand back a PR that is ready for review, never a draft, unless the user asks
+  for a draft. Collect the planned evidence before opening it.
+- Visible changes require visual confirmation: a screenshot or recording from
+  the running app on the submitted revision, embedded in the PR. Without it the
+  PR is not ready. If capture is truly impossible, ask the user before handing
+  back.
+- If a blocker outside your control prevents other evidence, still open the PR
+  ready for review. Name the unverified behavior and the blocker in the PR body
+  and in chat.
 - Stop at local changes only when the user explicitly asks for a local handoff
   or a specific blocker prevents publication. State the blocker if there is one.
 
@@ -107,13 +115,14 @@ changes after verification, recheck it and update the evidence.
 
 - **Ready for review** when the PR is open and out of draft, its description
   explains the change and how to verify it, the published evidence covers the
-  submitted behavior, required checks passed, blocking findings are resolved,
+  submitted behavior (including visual confirmation for any visible change),
+  required checks passed, blocking findings are resolved,
   and the PR is mergeable by the user.
 - **Waiting for required approval** when human approval is the only remaining gate.
 - **Blocked** when progress depends on a missing prerequisite or decision. Say
   what is needed.
 
-For a draft, state what remains. Keep reviewer assessment
+State any remaining gaps. Keep reviewer assessment
 separate from verification. Name the reviewed revision, model, score or
 findings, actual client journeys and outcomes, and untested paths. A high
 review score does not establish runtime behavior.

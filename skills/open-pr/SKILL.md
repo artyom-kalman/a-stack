@@ -12,8 +12,11 @@ publishing.
 
 ## Evidence for the PR
 
-For a visible change, show the resulting state in the running app on the
-revision being submitted. Use a screenshot for a visible state and a short
+Visual confirmation is required for every visible change: UI, layout, copy,
+or anything a user sees. A PR with a visible change is not ready for review
+until its body embeds a screenshot or recording from the running app on the
+revision being submitted. Tests, type checks, and code review do not replace it.
+Plan the capture at kickoff and set up the environment it needs. Use a screenshot for a visible state and a short
 recording when the action or transition matters. Label fixture data, mocked
 services, and before/after states when they affect interpretation. For nonvisual
 work, retain relevant test output, input and output examples, or logs.
@@ -41,7 +44,9 @@ captures.
 
 Confirm the intended repository, base, and task branch. Review the diff against
 the base and check for an existing PR. Use the existing PR when it covers the
-task. Open a draft when requested or when the review evidence is still pending.
+task. Open the PR ready for review. Open a draft only when the user asks for one.
+Finish the planned evidence before publishing rather than parking work in a draft.
+If an existing PR is a draft and the work is complete, mark it ready for review.
 
 Write a short outcome title and explain why the change exists, what reviewers
 should inspect, and what the checks actually showed. For detailed descriptions
@@ -56,6 +61,9 @@ see [GitHub CLI media uploads](https://docs.github.com/en/github-cli/github-cli/
 
 Link the PR with the host when supported. Check the published head, base, and
 description. For a visible change, verify that the embedded screenshots render
-or the recording plays with reviewer access. Keep the PR in draft while
-required evidence is missing or unverified. Link the draft and name the specific
-capture, upload, or access blocker.
+or the recording plays with reviewer access. If non-visual evidence is still
+missing because of a blocker you cannot resolve, keep the PR ready for review.
+Add a **Not verified** section naming the behavior and the specific blocker, and
+report it in chat. A missing visual confirmation is not a gap to note and move
+past: get the capture. If capture is truly impossible, tell the user what blocks
+it and ask how to proceed before handing back.
