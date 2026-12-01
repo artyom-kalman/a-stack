@@ -36,6 +36,15 @@ Report SDK-only checks as integration evidence and identify mocked dependencies.
 If the intended host could not be tested, state the specific blocker and behavior
 still unverified.
 
+For a visible bug fix or UX change, show one side-by-side before/after video.
+Record the same scripted journey twice, without and with the change, by
+temporarily reverting the change for the "before" run. Combine the two runs with
+ffmpeg. Scale each to the same width, label them "Before" and "After", and pad
+the shorter run with `tpad=stop_mode=clone`. Place them side by side with
+`hstack` and a thin divider. Encode as MP4. When the defect is a sequence of
+states, as with a flicker, have the test log the visible state on each animation
+frame. Put the before and after sequences in a table beside the video.
+
 Reuse captures that still cover the submitted behavior. Plan to collect new
 media during the acceptance check. Use synthetic or approved data for published
 captures.
@@ -58,6 +67,15 @@ media out of the code diff. Use the configured PR tools to manage the PR. If
 they accept only Markdown, use a supported, authorized media upload route and
 embed the returned URLs. Where GitHub CLI is the configured route for PR media,
 see [GitHub CLI media uploads](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
+
+With GitHub CLI 2.100 or later, upload media with `--attach` on `gh pr edit` or
+`gh pr comment`. In the body, reference each file by a relative path, such as
+`![Before](./before.png)`. Run the command from the folder that holds the media
+and pass `-R owner/repo`. `gh` replaces each reference with a
+`user-attachments` URL. Video references become bare URLs, which GitHub renders
+as players. Convert recordings to MP4 (H.264, `yuv420p`, `+faststart`) first.
+Do not link media through blob URLs on an evidence branch: GitHub does not play
+videos linked that way.
 
 Link the PR with the host when supported. Check the published head, base, and
 description. For a visible change, verify that the embedded screenshots render
