@@ -1,6 +1,6 @@
 ---
 name: development-workflow
-description: Carry implementation through task setup, review, verification, PR delivery, and cleanup. Use for implementation or task-finishing requests; keep investigation read-only.
+description: Load before the first code edit of any implementation, however small (a one-line fix, a CSS tweak, "can we add X", "let's try it"). Sets up the task worktree, then carries the work through review, verification, PR delivery, and cleanup. Questions and investigation stay read-only.
 ---
 
 # Development workflow
