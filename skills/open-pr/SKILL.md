@@ -63,19 +63,24 @@ or supporting comments, see [PR writing guidance](references/pr-writing.md).
 
 Upload screenshots and recordings as PR attachments and embed them in the
 description beside the behavior they demonstrate. Use short captions and keep
-media out of the code diff. Use the configured PR tools to manage the PR. If
-they accept only Markdown, use a supported, authorized media upload route and
-embed the returned URLs. Where GitHub CLI is the configured route for PR media,
-see [GitHub CLI media uploads](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
+media out of the code diff. Use the configured PR tools to manage the PR. On
+GitHub, upload media with GitHub CLI even when other tools manage the PR: host
+PR tools that accept only Markdown cannot upload files. See
+[GitHub CLI media uploads](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
+
+Never push a branch or commit only to host media, and never link media through
+`raw` or `blob` URLs. Such branches pile up in the repository, and GitHub does
+not play videos linked that way. If no upload route works, ask the user.
 
 With GitHub CLI 2.100 or later, upload media with `--attach` on `gh pr edit` or
 `gh pr comment`. In the body, reference each file by a relative path, such as
 `![Before](./before.png)`. Run the command from the folder that holds the media
 and pass `-R owner/repo`. `gh` replaces each reference with a
-`user-attachments` URL. Video references become bare URLs, which GitHub renders
-as players. Convert recordings to MP4 (H.264, `yuv420p`, `+faststart`) first.
-Do not link media through blob URLs on an evidence branch: GitHub does not play
-videos linked that way.
+`user-attachments` URL. Without a body flag, `gh pr edit` appends the media to
+the existing body. Video references become bare URLs, which GitHub renders as
+players. Convert recordings to MP4 (H.264, `yuv420p`, `+faststart`) first. When
+another tool creates the PR, create it first, then attach the media. Later body
+edits must keep the `user-attachments` URLs.
 
 Link the PR with the host when supported. Check the published head, base, and
 description. For a visible change, verify that the embedded screenshots render
