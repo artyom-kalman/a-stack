@@ -14,6 +14,10 @@ evidence does not justify proceeding.
 Find the issue through the connected tracker when available. Read its
 description, acceptance criteria, relevant comments, and linked sources.
 
+Run `git fetch origin` first and read code at `origin/main` (`git show
+origin/main:<path>`, `git grep <pattern> origin/main`) or in a fresh worktree;
+the local checkout may be behind. Name the revision you read.
+
 Inspect the relevant repository guidance, implementation, tests, recent
 history, and current working state. Compare the issue with current reality.
 Do not assume its description or status is still accurate.
