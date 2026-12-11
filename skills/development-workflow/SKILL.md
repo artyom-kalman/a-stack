@@ -61,7 +61,10 @@ that existing context and authorization do not settle.
 For paid evaluations, state cases, candidates, scoring criteria, and estimated
 spend before bulk runs.
 
-Implement changes in an isolated environment using a worktree from `main`.
+Implement changes in a new worktree under `.worktrees/<branch>`, branched from
+`origin/main` right after `git fetch origin`. Never edit the primary checkout,
+and never build new work on an older task branch: start a fresh branch, or
+merge `origin/main` into the existing one first when continuing that task.
 When delivering through T3 Code, attach the thread to the task worktree and
 confirm its branch against the intended PR head. Use relevant project setup,
 implementation, and testing skills.
@@ -84,6 +87,10 @@ implementation, and testing skills.
    include that lens in an existing reviewer rather than launching another.
 4. Use [blast-radius](../blast-radius/SKILL.md) on the complete task diff to
    choose verification. Run project-required checks and the selected tests.
+   Run the same typecheck CI runs. If a check crashes or runs out of memory,
+   raise the Node heap (`NODE_OPTIONS=--max-old-space-size=...`) or split it
+   by project and rerun; a crash is not a pass. Report a check as passed only
+   when it ran to completion and exited 0.
    After review fixes, update the assessment when impact changes and recheck
    affected behavior. Reuse passing evidence while its relevant inputs remain
    unchanged. Use project browser-testing guidance when needed.
@@ -95,7 +102,13 @@ implementation, and testing skills.
    Report the tested path and remaining gaps before calling work complete.
    Passing other checks does not replace acceptance evidence.
 
-Complete authorized commit and push stages after verification. If an existing PR
+A request to implement or fix authorizes committing, pushing the task branch,
+and opening a PR; do not ask again. Never add AI co-author trailers,
+"Generated with" lines, or session links to commits or PR descriptions.
+Before each push, `git fetch origin` and merge `origin/main` into the branch if
+it is behind; resolve conflicts locally and recheck affected behavior.
+
+Complete commit and push stages after verification. If an existing PR
 is meant for the user's merge decision, confirm auto-merge is off and there is
 no active merge queue entry before pushing. Use [Open PR](../open-pr/SKILL.md)
 to file or update the PR. Own checks and relevant review findings through the
@@ -105,8 +118,10 @@ Reuse passing evidence unless changed inputs or unresolved concerns invalidate i
 
 When checks or reviews are pending, use the host's PR watcher and resume on its
 events. In T3 Code, handle existing findings, call watch_pull_request, and end
-the turn. Only the owning parent watches. Unwatch before a ready/blocked handoff
-or a question; do not leave an idle polling loop. A wake is not merge approval.
+the turn. Only the owning parent watches. Keep the watch through a ready
+handoff so the merge wakes you; unwatch for a blocked handoff, a question, or
+once the PR is merged or closed. Do not leave an idle polling loop. A wake is
+not merge approval.
 
 ## Deliver
 
@@ -145,7 +160,8 @@ Unverified work or a narrower pilot remains partial unless the user changes scop
 
 After merge and required acceptance checks, or explicit abandonment with
 permission to discard the changes, use [task-cleanup](../task-cleanup/SKILL.md).
-Honor requests to keep the environment. Once a user-merged task is observed
-complete, clean it without requiring another prompt. Use existing repository
-cleanup automation for merges that happen after handoff; do not keep a PR watcher
-alive solely for cleanup or invent a new background job for every task.
+Honor requests to keep the environment. When the PR watcher reports the merge,
+run the remaining acceptance checks, then clean up in the same thread without
+waiting for the user to say it merged; then unwatch. If the PR closes unmerged,
+report it and keep the work. Scheduled repository cleanup catches anything
+missed; do not invent a new background job per task.

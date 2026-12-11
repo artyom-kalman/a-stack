@@ -77,3 +77,6 @@ resource with a specific reason and continue cleaning verified finished ones.
    would be removed and that its disposal is authorized.
 6. Verify services stopped, backend removal, and worktree and branch removal.
    Report remaining worktrees and branches with concrete retention reasons.
+7. List branches whose PR closed unmerged more than 30 days ago, with PR link,
+   last commit date, and unmerged commit count, and ask the user which to
+   delete. Do not delete them without that answer.
