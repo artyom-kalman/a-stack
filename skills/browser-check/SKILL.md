@@ -16,7 +16,7 @@ guidance.
 - Use the browser the host or project provides. Otherwise use
   [playwright-cli](https://github.com/microsoft/playwright-cli), whose bundled
   skill lists its commands. Give each app its own named session.
-- Sign in once and reuse the saved browser state. That file is a live session:
+- If the app needs sign-in, do it once and reuse the saved browser state. That file is a live session:
   keep it outside the repository, readable only by the user. Do not type passwords
   through a browser CLI that prints its commands.
 - Run the CLI from a folder outside the repository, since it may write snapshots
@@ -29,16 +29,23 @@ guidance.
 2. Do what the user would do with the change, from start to finish.
 3. Take a screenshot and open it. Compare it with the request, not with the code.
 4. Read the console errors and failed requests.
-5. Check the states this change can reach: empty, loading, error, long text, narrow
-   window, dark theme, keyboard only.
+5. Look at the states this change affects, for example empty, loading, error, long
+   text, narrow window, dark theme, or keyboard only. A text change may need none.
 6. If the change saves something, reload and look again.
 
-For screens with many states or action orders, add a
-[bombadil](../bombadil/SKILL.md) run.
+If the change affects how a screen with many states behaves, consider a
+[bombadil](../bombadil/SKILL.md) run when the project uses it.
 
 Close the session, and stop the app if this task started it.
 
+## If something is missing
+
+Try the project's setup guidance first; a stopped app or an expired login is usually
+quick to fix. If there is still no browser, app, or test login, check what you can
+another way, such as a component test, and continue with the task. In the report, say
+that the browser check did not happen and what would make it possible.
+
 ## Report
 
-Show the screenshot. Say what you did, what you saw, and which states you did not
-check. [verify-results](../verify-results/SKILL.md) covers changes with no UI.
+Show the screenshot. Say briefly what you did, what you saw, and any relevant state
+you did not check. [verify-results](../verify-results/SKILL.md) covers changes with no UI.

@@ -1,6 +1,6 @@
 ---
 name: bombadil
-description: Explore a web screen with Bombadil, which performs random user actions and checks rules that must always hold. Use for screens with many states or action orders, UI bug hunts, and changes to a screen that already has a Bombadil spec.
+description: Explore a web screen with Bombadil, which performs random user actions and checks rules that must always hold. Use when the project has Bombadil or the user asks for it, for screens with many states or action orders, UI bug hunts, and changes to a screen that has a spec.
 ---
 
 # Bombadil
@@ -16,19 +16,24 @@ responsive layouts. For a single known path, use
 
 ## Run
 
-Look for existing specs and a runner in the project first. When a change touches a
-screen that has a spec, run it in the same task; unused specs go stale unnoticed.
+Look for existing specs and a runner in the project first. If there are none, use
+[browser-check](../browser-check/SKILL.md) and suggest Bombadil when it would help;
+add it when the user wants it.
+
+When a change affects how a screen with a spec behaves, prefer running that spec in
+the same task; unused specs go stale unnoticed.
 
 Run only against a disposable development environment with data the run may change
 or delete. Set a time limit; about a minute is a useful start. Keep the trace and
-log before the next run overwrites them.
+log before the next run overwrites them. Keep these runs out of the ordinary test
+suite and CI unless the project has chosen otherwise.
 
 ## Write a spec
 
 - Take rules from intended behavior, not from what the screen does now. Examples:
   one item is selected at most, a panel stays within its limits, focus is never
   lost, saved data survives a reload.
-- Include the general rules: no uncaught errors, no failed requests.
+- Start with the general rules: no uncaught errors, no failed requests.
 - Offer actions a user can really take, weighted toward the risky ones. Include
   window size changes when layout matters.
 - Check layout rules only after animations and loading settle.
@@ -41,10 +46,14 @@ A failure is a lead. Reproduce it by hand with
 
 - **App bug:** it happens by hand. Report the shortest steps, and keep a confirmed
   case as an ordinary regression test when fixing it.
-- **Outdated spec:** the screen changed on purpose. Update the spec to the new
-  behavior; do not loosen a rule just to get a pass.
+- **Outdated spec:** the screen changed on purpose. Update the spec to match the new
+  behavior, or report it if that is outside the task. Avoid loosening a rule just to
+  get a pass.
 - **Setup problem:** sign-in, data, or the environment failed. The screen was not
-  tested, so do not count it as a pass or a bug.
+  tested, so count it as neither a pass nor a bug.
+
+If the cause stays unclear after a reasonable try, report what you have with the trace
+and continue with the task.
 
 A clean run means no rule broke in that time. Report the screen, duration, rules,
 and findings, not "no bugs".
