@@ -94,8 +94,10 @@ implementation, and testing skills.
    After review fixes, update the assessment when impact changes and recheck
    affected behavior. Reuse passing evidence while its relevant inputs remain
    unchanged. Use project browser-testing guidance when needed.
-5. Run the acceptance case through the relevant client and integration boundary
-   on the submitted revision. Capture the planned evidence during the check.
+5. Use [verify-results](../verify-results/SKILL.md) to run the acceptance case
+   through the relevant client and integration boundary on the submitted revision.
+   Check UI work with [browser-check](../browser-check/SKILL.md).
+   Capture the planned evidence during the check.
    For bugs, compare the reproduction before and after. Handler tests alone do not prove MCP
    client behavior; fixtures alone do not prove live persistence or streaming.
    Use relevant project MCP and browser-testing guidance for those checks.
