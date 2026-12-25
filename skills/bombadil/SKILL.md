@@ -1,6 +1,6 @@
 ---
 name: bombadil
-description: Explore a web screen with Bombadil, which performs random user actions and checks rules that must always hold. Use when the project has Bombadil or the user asks for it, for screens with many states or action orders, UI bug hunts, and changes to a screen that has a spec.
+description: Explore a web screen with Bombadil, which performs random user actions and checks rules that must always hold. Use when the user asks for it, or in a project that already has Bombadil, for UI bug hunts, screens with many states or action orders, and changes to a screen that has a spec.
 ---
 
 # Bombadil

@@ -38,4 +38,5 @@ enough for a small change.
 
 If a check cannot run, try the project's setup guidance, then use the next closest
 check. Finish the rest of the work and hand it over, naming what is unverified and
-why. Correct an earlier claim as soon as evidence contradicts it.
+why. If the delivery needs that evidence, as [open-pr](../open-pr/SKILL.md) does for
+visible changes, ask the user how to proceed before handing over. Correct an earlier claim as soon as evidence contradicts it.

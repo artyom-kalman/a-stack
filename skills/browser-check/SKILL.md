@@ -36,14 +36,17 @@ guidance.
 If the change affects how a screen with many states behaves, consider a
 [bombadil](../bombadil/SKILL.md) run when the project uses it.
 
-Close the session, and stop the app if this task started it.
+Close the session. Stop the app if this task started it and nobody needs it for
+review.
 
 ## If something is missing
 
 Try the project's setup guidance first; a stopped app or an expired login is usually
 quick to fix. If there is still no browser, app, or test login, check what you can
 another way, such as a component test, and continue with the task. In the report, say
-that the browser check did not happen and what would make it possible.
+that the browser check did not happen and what would make it possible. A PR with a
+visible change needs a screenshot, so ask the user how to proceed before handing it over
+([open-pr](../open-pr/SKILL.md)).
 
 ## Report
 
